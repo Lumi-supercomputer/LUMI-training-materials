@@ -8,6 +8,8 @@ Upcoming or currently running events with materials already partly available:
 
 -   No upcoming trainings. Trainings will resume some months after the January 2027 LUMI software update.
 
+-   [Using EasyBuild on LUMI](EasyBuild-20270303/index.md)
+
 
 Most recently completed main training events:
 
