@@ -19,6 +19,7 @@
     This HedgeDoc document will not be monitored anymore for further questions after the course.
     The link will likely die over time.
 
+<!--
 -   [Zoom link](https://cscfi.zoom.us/j/65207108811?pwd=Mm8wZGUyNW1DQzdwL0hSY1VIMDBLQT09) 
     <br/>Meeting ID: 652 0710 8811
     <br/>Passcode: 530739
@@ -35,7 +36,7 @@
     Project with the compute resources: `project_465003393`.
     These resources are limited and should only be used for the exercises during
     the course and not for your own work.
-
+-->
 -   [Something for the night](night.md)
 
 <!--
@@ -58,13 +59,13 @@ ReservationName=AI_workshop_Day2_fullnodes StartTime=2026-11-26T09:00:00 EndTime
    MaxStartDelay=(null)
 -->
 
-<!--
 ## Setting up for the exercises
 
 ### During the course
 
 Not relevant anymore as the course has ended.
 
+<!--
 More information will follow at the start of the course.
 
 If you have an active project on LUMI, you should be able to make the exercises in that project
@@ -74,10 +75,11 @@ To reduce the waiting time during the workshop, use the SLURM reservations we pr
 and the course project for running.
 
 You can find all exercises on our [AI workshop GitHub page](https://github.com/Lumi-supercomputer/Getting_Started_with_AI_workshop)
+-->
 
 ### After the termination of the course project
 
-More information will follow after the course.
+<!-- More information will follow after the course. -->
 
 Setting up for the exercises is a bit more elaborate now.
 
@@ -99,20 +101,22 @@ be cloned during the course, now you have to either:
     git checkout ai-20261125
     ```
 
-Note also that any reference to a reservation in Slurm has to be removed.
+Note also that any reference to a reservation in Slurm has to be removed, and any reference to the
+course project `project_465003393` has to be replaced to one of a valid project on LUMI (and one with
+GPU hours).
 
 The exercises were thoroughly tested at the time of the course. LUMI is an evolving supercomputer though,
 so it is expected that some exercises may fail over time, and modules that need to be loaded, will also
 change as at every update we have to drop some versions of the `LUMI` module as the programming environment
 is no longer functional. Likewise it is expected that at some point the ROCm driver on the system may
 become incompatible with the ROCm versions used in the containers for the course.
--->
+
 
 ## Course materials
 
 <!-- Course materials will be made available during the course. -->
 
-Course materials may be further updated during and shortly after the course.
+<!-- Course materials may be further updated during and shortly after the course. -->
 
 **Note:** Some links in the table below will remain invalid until after the course when all
 materials are uploaded, or may still show an older version of the talk.
@@ -138,7 +142,7 @@ materials are uploaded, or may still show an older version of the talk.
 | [Hands-on: Extreme scale AI](E09_ExtremeScale.md) | / | [video](E09_ExtremeScale.md) |
 | [Loading training data on LUMI](extra_10_TrainingData.md) | [slides](https://462000265.lumidata.eu/ai-20261125/files/LUMI-ai-20261125-10-Training_Data_on_LUMI.pdf) | [video](extra_10_TrainingData.md) |
 | [Coupling machine learning with HPC simulation](extra_11_Coupling.md) | [slides](https://462000265.lumidata.eu/ai-20261125/files/LUMI-ai-20261125-11-Coupling_Simulation_and_AI.pdf) | [video](extra_11_Coupling.md) |
-| [Hands-on: Advancing your project and general Q&A](E12_Project_and_QA.md)| / | [video](E12_Project_and_QA.md) |
+| [Hands-on: Advancing your project and general Q&A](E12_Project_and_QA.md)| / | / |
 <!--
 -->
 

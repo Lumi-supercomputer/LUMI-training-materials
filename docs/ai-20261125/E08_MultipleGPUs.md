@@ -2,12 +2,12 @@
 
 *Presenters:* **Marlon Tobaben (CSC)** and Mats Sjöberg (CSC)
 
-<!--
+
 [Exercises on the course GitHub](https://github.com/Lumi-supercomputer/Getting_Started_with_AI_workshop/tree/ai-20261125/08_Scaling_to_multiple_GPUs).
--->
 
+<!--
 [Exercises on the course GitHub](https://github.com/Lumi-supercomputer/Getting_Started_with_AI_workshop/tree/main/08_Scaling_to_multiple_GPUs).
-
+-->
 <!--
 A video recording of the discussion of the solution will follow.
 -->

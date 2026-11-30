@@ -2,12 +2,12 @@
 
 *Presenters:* Samuel Antão (AMD)
 
-<!--
+
 [Exercises on the course GitHub](https://github.com/Lumi-supercomputer/Getting_Started_with_AI_workshop/tree/ai-20261125/04_Understanding_GPU_activity_and_checking_jobs).
--->
 
+<!--
 [Exercises on the course GitHub](https://github.com/Lumi-supercomputer/Getting_Started_with_AI_workshop/tree/main/04_Understanding_GPU_activity_and_checking_jobs).
-
+-->
 <!--
 A video recording of the discussion of the solution will follow.
 -->
@@ -17,7 +17,7 @@ A video recording of the discussion of the solution will follow.
 
 ## Q&A
 
-1.  Should the commands in[section 04 of the exercises](https://github.com/Lumi-supercomputer/Getting_Started_with_AI_workshop/tree/main/04_Understanding_GPU_activity_and_checking_jobs) be run in a new web Jupyter session or in the Login node shell (I am using the Lumi web UI). Can they be run in the UIs Visual Studio Code app?
+1.  Should the commands in[section 04 of the exercises](https://github.com/Lumi-supercomputer/Getting_Started_with_AI_workshop/tree/ai-20261125/04_Understanding_GPU_activity_and_checking_jobs) be run in a new web Jupyter session or in the Login node shell (I am using the Lumi web UI). Can they be run in the UIs Visual Studio Code app?
 
     -   They should be run in the login node shell
 
