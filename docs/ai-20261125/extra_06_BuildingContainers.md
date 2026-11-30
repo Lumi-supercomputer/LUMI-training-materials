@@ -27,7 +27,6 @@ More materials will become available during and shortly after the course.
     the `cotainr` tool.
 -->
 
-<!--
 -   Further reading materials from the slides:
 
     -   [LUMI Docs containers page](https://docs.lumi-supercomputer.eu/software/containers/singularity/)
@@ -60,7 +59,7 @@ Furthermore, we need to ensure that MPI also works. GPU-aware MPI also depends o
 The `lumi-container-wrapper` provides a tool that enables to do some pip and conda installations in a file system friendly way. It also uses a base container but that one does not have a ROCm in it so it is of little use for AI software unless you can use the ROCm from the system. It basically does not change the base container, but installs the software in a separate SquashFS file. Furthermore, for each command it can find in the container, it will create a wrapper script outside the container that will call singularity with the right bindings to run that command in the container. It is actually rather hard to start the container "by hand" using the `singularity` command as you will also have to create the right bindmount for the SquashFS file containing the actual software installation.
 
 The `cotainr` tool on the other hand will take the selected base image and build a new container from it that can be used the way containers are normally used.
--->
+
 
 ## Q&A
 

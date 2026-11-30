@@ -22,7 +22,6 @@ Content:
 -   [Demo and hands-on exercises](E09_ExtremeScale.md)
 
 
-<!--
 ## Links from the slides
 
 -   [Advice on RCCL tuning](https://github.com/HewlettPackard/shs-ccl-docs/blob/main/rccl/rccl_tuning_guide.md)
@@ -30,11 +29,11 @@ Content:
 
 -   [PyTorch blog article on Fully Sharded Data Parallel API](https://pytorch.org/blog/introducing-pytorch-fully-sharded-data-parallel-api/)
   
--   [Enabling FSDP on transformer](https://huggingface.co/docs/transformers/index)
--->
+-   [Enabling FSDP on Transformers](https://huggingface.co/docs/transformers/index)
+
+-   [Primus](https://www.amd.com/en/products/software/rocm/primus.html)
 
 
-<!--
 ## Remark: Why is binding not easier in Slurm?
 
 There are some reasons why the situation with the binding is not better:
@@ -60,7 +59,6 @@ There are some reasons why the situation with the binding is not better:
 
 -   Preset are not easy. What may be ideal for some AI workflows may not work for others, or may not work for all
     the other users on LUMI that do simulation or other types of data processing and analysis.
--->
 
 
 ## Q&A

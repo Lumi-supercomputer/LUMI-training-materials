@@ -14,13 +14,13 @@
 
 -   [Presentation slides](https://462000265.lumidata.eu/ai-20261125/files/LUMI-ai-20261125-11-Coupling_Simulation_and_AI.pdf)
 
-<!--
--   [Recent LUMI User Coffee Break seminar on SmartSim](https://lumi-supercomputer.github.io/LUMI-training-materials/User-Coffee-Breaks/20250924-user-coffee-break-SmartSim/)
+-   [LUMI User Coffee Break seminar on SmartSim](https://lumi-supercomputer.github.io/LUMI-training-materials/User-Coffee-Breaks/20250924-user-coffee-break-SmartSim/)
 
 -   [Recent LUMI SmartSim training](../smartsim-20260331/index.md)
 
-
 -   References from the slides:
+
+    -   [RHAPSODY Examples](https://github.com/radical-cybertools/rhapsody/tree/main/examples)
 
     -   Language Interoperability
    
@@ -51,6 +51,20 @@
 
         -   [Archer2 webinar "Exploring new computations frontiers with SmartSim"](https://www.archer2.ac.uk/training/courses/241024-smartsim-vt/)
 
+    -   RHAPSODY
+
+        -   [Radical Labs RHAPSODY project](https://radical-cybertools.github.io/rhapsody/)
+
+        -   [RHAPSODY Examples](https://github.com/radical-cybertools/rhapsody/tree/main/examples)
+
+        -   [Aymen Alsaadi et al., "RHAPSODY: Execution of Hybrid AI-HPC Workflows at Scale" (ISC paper)](https://ieeexplore.ieee.org/document/11520484)
+
+        -   [Radex Documentation](https://radical-cybertools.github.io/radex/)
+
+        -   [Radex Example](https://github.com/radical-cybertools/radex/blob/64cba68d1952c79ebb502e9134686161642bd23b/example/rhapsody-exchange/dragon/driver.py)
+
+        -   [“Building Hybrid HPC/AI workflows using RHAPSODY, radex, and DragonHPC”, ARCHER2 Webinar](https://www.archer2.ac.uk/training/courses/261111-hpe-coe-hybrid-vt/)
+
     -   Examples
 
         -   [AI and Weather Forcasting at ECMWF](https://physicsworld.com/a/european-centre-celebrates-50-years-at-the-forefront-of-weather-forecasting/)
@@ -60,7 +74,11 @@
 
         -   [Andrew Mole et al. [2025]: Reinforcement Learning Increases Wind Farm Power Production by Enabling Closed-Loop Collaborative Control](https://arxiv.org/abs/2506.20554)
 
-        -   [Co-development of a SmartSim module for OpenFOAM](https://github.com/OFDataCommittee/openfoam-smartsim)
+        -   Co-development of a SmartSim module for OpenFOAM
+
+            -   [Maric et al., Combining machine learning with computation fluid dynamics using OpenFOAM and SmartSim.](https://link.springer.com/article/10.1007/s11012-024-01797-z)
+
+            -   [openfoam-smartsim on GitHub](https://github.com/OFDataCommittee/openfoam-smartsim)
 
         -   Examples from Density Functional Theory
 
@@ -77,7 +95,6 @@
             -   [Nobel press release](https://www.nobelprize.org/prizes/chemistry/2024/press-release/)
                 and [additional technical document 1](https://www.nobelprize.org/uploads/2024/11/popular-chemistryprize2024.pdf) 
                 and [additional technical document 2](https://www.nobelprize.org/uploads/2024/10/advanced-chemistryprize2024.pdf)
--->
 
 
 ## Q&A
