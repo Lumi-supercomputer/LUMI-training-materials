@@ -6,8 +6,7 @@
 
 Upcoming or currently running events with materials already partly available:
 
--   [Moving your AI training jobs to LUMI: A Hands-On Workshop. A 2-day AI workshop (November 25-26, 2026, Riga)](ai-20261125/index.md).
-    An official announcement will follow.
+-   No upcoming trainings. Trainings will resume some months after the January 2027 LUMI software update.
 
 
 Most recently completed main training events:
@@ -19,7 +18,7 @@ Most recently completed main training events:
     [lumi-supercomputer.github.io/intro-latest](https://lumi-supercomputer.github.io/intro-latest)*
 
 -   Introductory training specifically for AI users moving to HPC in general and LUMI in particular:
-    [Moving your AI training jobs to LUMI: A Hands-On Workshop. A 2-day AI workshop (June 11-12, 2026, Tromsø)](ai-20260611/index.md)
+    [Moving your AI training jobs to LUMI: A Hands-On Workshop. A 2-day AI workshop (November 25-26, 2026, Riga)](ai-20261125/index.md)
 
     *Short URL to the most recently completed training for AI users:
     [lumi-supercomputer.github.io/AI-latest](https://lumi-supercomputer.github.io/AI-latest)*

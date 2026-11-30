@@ -2,11 +2,9 @@
 
 *Presenter:* Harvey Richardson (HPE)
 
-A video recording will follow.
+<!-- A video recording will follow. -->
 
-<!--
 <video src="https://462000265.lumidata.eu/ai-20261125/recordings/LUMI-ai-20261125-10_TrainingData.mp4" controls="controls"></video>
--->
 
 
 ## Extra materials
@@ -15,7 +13,6 @@ A video recording will follow.
 
 -   [Presentation slides](https://462000265.lumidata.eu/ai-20261125/files/LUMI-ai-20261125-10-Training_Data_on_LUMI.pdf)
 
-<!--
 -   Links from the "More Information" slide:
 
     -   [LUMI-O in the LUMI documentation](https://docs.lumi-supercomputer.eu/storage/lumio/)
@@ -28,10 +25,19 @@ A video recording will follow.
 
     -   [Pytorch Tutorial on pre-defined datasets/dataloaders](https://pytorch.org/tutorials/beginner/basics/data_tutorial.html)
 
-    -   Example of keeping training data in memory: 
-        [“Scaling Out Deep Learning Convergence Training on LUMI”, Diana Moise & Samuel Antao](https://linklings.s3.amazonaws.com/organizations/pasc/pasc23/submissions/stype119/jvCyu-msa152s2.pdf)
+    -   For loading large multi-dimensional datasets there are some interesting
+        approaches (zarr, earthmover, etc.) See 
+        [Cloud native data loaders for machine learning using Zarr and Xarray](https://www.earthmover.io/blog/cloud-native-dataloader).
 
 -   Other links in the presentation:
+
+    -   Image loading libraries:
+
+        -   [Python Imaging Library (PIL/Pillow fork)](https://pillow.readthedocs.io/en/stable/)
+
+        -   [pyspng](https://github.com/nurpax/pyspng)
+
+        -   [PyTurboJPEG](https://github.com/lilohuang/PyTurboJPEG)
 
     -   ["Solving Bottlenecks on the Data Input Pipeline with PyTorch Profiler and TensorBoard" in "Towards Data Science](https://towardsdatascience.com/solving-bottlenecks-on-the-data-input-pipeline-with-pytorch-profiler-and-tensorboard-5dced134dbe9/)
 
@@ -43,7 +49,6 @@ A video recording will follow.
 
     -   The ["LUMI-O Object Storage" talk](../2day-20261109/M204-ObjectStorage.md)
         discusses using LUMI-O and the differences with a parallel file system such as Lustre..
--->
 
 
 ## Nice-to-knows
@@ -75,5 +80,16 @@ not infinite. LUST cannot grant you storage billing units, that is something you
 
 ## Q&A
 
-/
+1.  Given the low number/large files vs. high number/small files concept - would it make sense in some scenarios to add the training data into the same - or another linked "data-container"?
 
+    -  Putting data into the same container would be impractical since you would have to update the container every time you work with new data. The LUMI AI guide has a [chapter on suitable data formats](https://github.com/Lumi-supercomputer/LUMI-AI-Guide/tree/main/03-file-formats). One option that is discussed in the guide is squashfs which is the closest to your "data container" idea.  
+
+
+
+<!--
+Links that I cannot find back:
+
+    -   Example of keeping training data in memory: 
+        [“Scaling Out Deep Learning Convergence Training on LUMI”, Diana Moise & Samuel Antao](https://linklings.s3.amazonaws.com/organizations/pasc/pasc23/submissions/stype119/jvCyu-msa152s2.pdf)
+
+-->
