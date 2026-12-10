@@ -2,6 +2,8 @@
 
 In reverse chronological order:
 
+-   [LUMI End-User Survey 2026 (December 9, 2026)](20261209-user-coffee-break-User-Survey.md)
+
 -   [AITTA Inference Platform (October 7, 2026)](20261007-user-coffee-break-LAIF-AITTA.md)
 
 -   [LUMI AI Software Environment (March 26, 2026)](20260326-user-coffee-break-LAIF-software-environment.md)
