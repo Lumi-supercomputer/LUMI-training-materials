@@ -222,7 +222,7 @@ We need to distinguish between code compiled for LUMI-C or the large memory node
 
     The situation is now more complicated. MPI-based compiled with 25.03 or 25.09 cannot run with the
     GTL library from 26.03, which is the default GTL library on the system. Running in this configuration
-    is already known to produce memory allocation-related errors, but other issues may also occur.
+    is already known to produce memory allocation-related errors and ultimately segfaults.
 
     So for code compiled in 25.03 or 26.03 with a `rocm` module loaded, users should always (e-)load 
     `lumi-CrayPath` after loading all other modules or use any of the equivalent tricks.
@@ -234,3 +234,12 @@ We need to distinguish between code compiled for LUMI-C or the large memory node
 Note that as we have no upstream support anymore for 25.03 and 25.09, the default answer when something does not
 work anymore, will be to first try with 26.03, and also to switch to a newer version of your application if it
 does not compile with the newest compilers.
+
+<!--
+Very complicated for GPU:
+
+-   cpeAMD: Default libraries cause segfaults in gpu_check, lumi-CrayPath works.
+-   cpeCray: Default libraries actually work strangely enough and there is no sign of linking libamdhip64.so.7.
+-   cpeGNU: Default libraries cause segfaults, and in this case the MPI library from 8.1.32 is used but the
+    GTL from 26.03, while lumi-CrayPath works.
+-->
