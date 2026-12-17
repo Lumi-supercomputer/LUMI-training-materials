@@ -42,7 +42,7 @@ that will receive an equivalent version on the updated system should communicati
 current containers no longer function properly.
 
 
-## Software stacks after the update
+## New software stacks after the update
 
 The default version of the HPE Cray Programming Environment after the January 2027 update is 26.03. 
 This is also the last version of the CPE in this form that HPE will ever produce and hence we expect
@@ -121,3 +121,116 @@ from the Cray Programming environment cannot be used with it.
         has a `rocm/7.2.4` module installed in the container and provides access to both the `LUMI/26.03` and `LUMI/26.04`
         software stacks. Just as in the other container, the software stacks are not installed in the container itself,
         but bind-mounted, with the module taking care of all necessary bind mounts.
+
+
+## What about the older software stacks?
+
+23.09 and 24.03 are very old versions of the HPE Cray Programming Environment. 
+They were already unsupported after the January 2026 update and have now been completely removed.
+They are for versions of ROCm(tm) that are no longer compatible with the system, and some toolchains
+already had MPI issues before the update.
+
+With 25.03 and 25.09, the situation is a bit more complicated:
+
+-   25.03 is really designed for ROCm(tm) 6.2, but we ran it on the system with ROCm(tm) 6.3.
+    That went fine for most users, but some codes had issues and needed to revert to ROCm(tm) 6.2
+    via a module LUST provided.
+
+    Programs that needed that fallback are unlikely to still work. Other programs may or may not
+    still work. We have provided a replacement in the software stacks (in `CrayEnv` and 
+    `LUMI/25.03 partiton/G`) for the `rocm/6.3.4` module as that is not longer in its usual place
+    in `/opt/rocm-6.3.4`.
+
+-   25.09 is designed for ROCm(tm) 6.4. Therefore we already used a LUST-installed `rocm/6.4.4` 
+    module which is on the system as before.
+
+The other crucial component that often fails after an update, is the MPI library. This library can
+introduce issues in three different ways:
+
+1.  The MPI library talks to libfabric and other components in the network stack. The network stack
+    has been upgraded, so older MPI libraries may fail to work properly on the new network stack.
+
+    LUST has not yet had the opportunity to test this at scale.
+
+2.  The MPI library talks to the xpmem libraries on the system. This library, and the matching Linux kernel
+    module, have also been upgraded which may result in issues.
+
+    LUST has not yet had the opportunity to test this at scale.
+
+3.  For applications compiled with GPU support (the `rocm` module loaded), the MPI library uses a component
+    called the GPU Transfer Library or GTL. This component is the `libmpi_gtl_hsa.so` library which in 
+    turn links to `libamdhip64.so.6` for a GTL built for ROCm(tm) 6.x but 
+    `libamdhip64.so.7` for a GTL built for ROCm(tm) 7.x. 
+
+    Code compiled with the 25.03 or 25.09 programming environments should use an MPI library that uses a GTL
+    that links to the ROCm(t,) 6.x libraries, as otherwise you risk loading two different versions of `libamdhip64.so`
+    in the application which may cause serious issues at runtime.
+
+Given ABI compatibility between MPICH-based libraries, the first two points in this list encourage to 
+use the newest MPI implementation available as that is tuned for the current libfabric and xpmem libraries.
+However, for GPU applications point 3 forces to stick to older versions compatible with the ROCm(tm) version
+that is used to build the application.
+
+HPE also does not have a single MPI library for all compilers. Even though the binary interface is the same 
+for all MPICH libraries on LUMI (with newer ones being a superset of older ones), they may still interfere 
+with the runtime libraries of the compiler and hence HPE provides libraries compiled with each compiler family
+with a different name. For the GNU compilers the situation is even more complex as they have changed name 
+depending on which group of versions they were meant for, while HPE is no longer doing that for 26.03. 
+So the MPI libraries for `PrgEnv-gnu`/`cpeGNU` in 25.03 and 25.09 were `libmpi_gnu_123.so` (supporting GCC 12.3
+and above) while the one for 26.03 is simply `libmpi_gnu.so` (and similar naming conventions for other 
+the Fortran interface library). In fact, other libraries in the PE may also have different names and 
+even different ABI version expressed as a number after `.so` for the same compiler.
+
+Combine this with what is explained in one of the last slides of the CPE lecture of our regular intro course,
+["Warning 1: You do not always get what you expect...](https://lumi-supercomputer.github.io/LUMI-training-materials/2day-20261109/102-CPE/#warning-1-you-do-not-always-get-what-you-expect),
+you can see that the perfect storm is brewing and that the advice on how to run older code, will not be easy.
+
+We need to distinguish between code compiled for LUMI-C or the large memory nodes without the ROCm(tm) module 
+(`partition/C` and `partition/L` in ) and code compiled with (`partition/G` in the LUMI stacks):
+
+-   Code compiled without ROCm(tm) support:
+
+    -   In principle the default libraries should work.
+
+        -   For `PrgEnv-cray`/`cpeCray` and `PrgEnv-aocc`/`cpeAOCC`, the default libraries are 
+            the MPI libraries from Cray MPICH 9.1.0, the Cray MPICH version of 26.03.
+
+        -   For `PrgEnv-gnu`/`cpeGNU`, the situation is a bit more complex as there was a change
+            of the library name between 25.09 and 26.03.
+
+            -   For programs compiled with 25.03 or 25.09, the default libraries are the ones from
+                ***TOCHECK AS THIS MAY HAVE CHANGED*** Cray MPICH 8.1.32, the MPI version of 
+                25.03.
+
+                Unfortunately, these are not tested by HPE with the current libfabric and xpmem
+                libraries, so problems cannot be entirely excluded and further testing is required.
+
+                Should MPI not work properly, the only thing that can be done is to recompile with
+                26.03. As the version of the GNU compiler remained the same as in 25.03 and 25.09,
+                this should not pose major issues, though some of the dependencies in the LUMI stacks
+                have of course been updated to newer versions.
+
+            -   Only programs compiled with 26.03 (which includes programs compiled in `LUMI/26.04`)
+                will also use the MPI libraries from Cray MPICH 9.1.0, so from 26.03.
+
+    -   You can always run with the exact libraries meant for each toolchain by (re-)loading
+        `lumi-CrayPath` after loading all modules, something you already had to do for 25.09 before
+        the system update, or any of the other tricks explained in the
+        ["Warning 1: You do not always get what you expect...](https://lumi-supercomputer.github.io/LUMI-training-materials/2day-20261109/102-CPE/#warning-1-you-do-not-always-get-what-you-expect) slide above.
+
+-   Code compiled with ROCm(tm) support:
+
+    The situation is now more complicated. MPI-based compiled with 25.03 or 25.09 cannot run with the
+    GTL library from 26.03, which is the default GTL library on the system. Running in this configuration
+    is already known to produce memory allocation-related errors, but other issues may also occur.
+
+    So for code compiled in 25.03 or 26.03 with a `rocm` module loaded, users should always (e-)load 
+    `lumi-CrayPath` after loading all other modules or use any of the equivalent tricks.
+
+    Only time will tell if the MPI library that is used that way is also fully compatible with the current
+    libfabric and xpmem libraries. When LUMI came online after the system maintenance, the LUMI User Support Team
+    had not yet had the opportunity to run any test at scale.
+
+Note that as we have no upstream support anymore for 25.03 and 25.09, the default answer when something does not
+work anymore, will be to first try with 26.03, and also to switch to a newer version of your application if it
+does not compile with the newest compilers.
