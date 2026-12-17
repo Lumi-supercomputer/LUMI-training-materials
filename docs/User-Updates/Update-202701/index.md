@@ -30,8 +30,9 @@ unsupported and will likely not be fully functional and MPI and RCCL may also fa
 the LUST will not be able to support you with issues.
  
 Our recommendation is to now already switch to 25.03 or 25.09, or 
-even consider testing with the [ccpe/26.03 container](https://lumi-supercomputer.github.io/LUMI-EasyBuild-docs/c/ccpe/) 
-if you are keen on testing if your code still compiles. 
+even consider testing with the [ccpe/26.03 containers](https://lumi-supercomputer.github.io/LUMI-EasyBuild-docs/c/ccpe/) 
+if you are keen on testing if your code still compiles. See also in the section on
+software stacks below.
  
 For users of AI software, the containers that were provided in the CSC software stack or via 
 `/appl/local/containers` will no longer work and users should switch to the LUMI AI Factory containers. 
@@ -107,3 +108,16 @@ module use /pfs/lustrep3/scratch/project_462000394/amd-sw/modules
 and LUST has already developed a [`AMD-flang-experimental`](https://lumi-supercomputer.github.io/LUMI-EasyBuild-docs/a/AMD-flang-experimental/) module. MPI may not yet be fully functional though in these modules, and other modules
 from the Cray Programming environment cannot be used with it.
 
+!!! note "Preview for users"
+    Two [user-installable CPE containers](https://lumi-supercomputer.github.io/LUMI-EasyBuild-docs/c/ccpe/)
+    currently provide a preview of these stacks:
+
+    -   [`ccpe/26.03-noRocm-SP7-LUMI`](https://lumi-supercomputer.github.io/LUMI-EasyBuild-docs/c/ccpe/ccpe-26.03-noRocm-SP7-LUMI/)
+        is the smaller of the two but only provides access to `LUMI/26.03`. Note that the software stack is not
+        installed in the container itself, but bind-mounted. The module takes care of setting all necessary bind
+        mounts.
+
+    -   [`ccpe/26.03-rocm-7.2.4-SP7-LUMI`](https://lumi-supercomputer.github.io/LUMI-EasyBuild-docs/c/ccpe/ccpe-26.03-rocm-7.2.4-SP7-LUMI/)
+        has a `rocm/7.2.4` module installed in the container and provides access to both the `LUMI/26.03` and `LUMI/26.04`
+        software stacks. Just as in the other container, the software stacks are not installed in the container itself,
+        but bind-mounted, with the module taking care of all necessary bind mounts.
